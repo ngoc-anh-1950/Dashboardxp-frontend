@@ -3,9 +3,24 @@
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { MapPin, Plus } from 'lucide-react';
+import { useState } from 'react';
 
 export default function FeedbackPage() {
+  const [open, setOpen] = useState(false);
+  const [form, setForm] = useState({
+    type: '',
+    title: '',
+    description: '',
+    location: '',
+  });
+
   return (
     <div className="space-y-6">
       <div>
@@ -18,7 +33,7 @@ export default function FeedbackPage() {
       </div>
 
       <div className="flex justify-end">
-        <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+        <Button className="bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => setOpen(true)}>
           <Plus className="w-4 h-4 mr-2" />
           Phản ánh mới
         </Button>
@@ -52,76 +67,86 @@ export default function FeedbackPage() {
         </div>
       </Card>
 
-      <Card className="bg-card border-border p-6">
-        <h3 className="text-lg font-semibold text-foreground mb-4">
-          Biểu mẫu phản ánh
-        </h3>
-        <div className="space-y-4">
-          <div>
-            <label className="text-sm font-medium text-foreground block mb-2">
-              Loại phản ánh
-            </label>
-            <select className="w-full px-3 py-2 bg-input border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-primary">
-              <option>Chọn loại phản ánh</option>
-              <option>Sự cố</option>
-              <option>Vấn đề</option>
-              <option>Đề xuất</option>
-            </select>
-          </div>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Phản ánh mới</DialogTitle>
+          </DialogHeader>
 
-          <div>
-            <label className="text-sm font-medium text-foreground block mb-2">
-              Tiêu đề
-            </label>
-            <Input
-              placeholder="Tiêu đề phản ánh"
-              className="bg-input border-border"
-            />
-          </div>
+          <div className="space-y-4">
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2">Loại phản ánh</label>
+              <select
+                value={form.type}
+                onChange={(e) => setForm((p) => ({ ...p, type: e.target.value }))}
+                className="w-full px-3 py-2 bg-white border border-border rounded-md text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              >
+                <option value="">Chọn loại phản ánh</option>
+                <option value="incident">Sự cố</option>
+                <option value="problem">Vấn đề</option>
+                <option value="suggestion">Đề xuất</option>
+              </select>
+            </div>
 
-          <div>
-            <label className="text-sm font-medium text-foreground block mb-2">
-              Mô tả chi tiết
-            </label>
-            <textarea
-              placeholder="Mô tả chi tiết vấn đề hoặc đề xuất..."
-              rows={5}
-              className="w-full p-3 bg-input border border-border rounded-md text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2">Tiêu đề</label>
+              <Input
+                value={form.title}
+                onChange={(e) => setForm((p) => ({ ...p, title: e.target.value }))}
+                placeholder="Tiêu đề phản ánh"
+                className="bg-white text-muted-foreground placeholder:text-muted-foreground/70"
+              />
+            </div>
 
-          <div>
-            <label className="text-sm font-medium text-foreground block mb-2 flex items-center gap-2">
-              <MapPin className="w-4 h-4" />
-              Vị trí
-            </label>
-            <Input
-              placeholder="Nhập địa chỉ hoặc chọn trên bản đồ"
-              className="bg-input border-border"
-            />
-          </div>
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2">Mô tả chi tiết</label>
+              <textarea
+                value={form.description}
+                onChange={(e) => setForm((p) => ({ ...p, description: e.target.value }))}
+                placeholder="Mô tả chi tiết vấn đề hoặc đề xuất..."
+                rows={5}
+                className="w-full p-3 bg-white border border-border rounded-md text-muted-foreground text-sm placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+            </div>
 
-          <div>
-            <label className="text-sm font-medium text-foreground block mb-2">
-              Tải lên hình ảnh
-            </label>
-            <div className="border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer hover:border-primary/50 transition">
-              <p className="text-muted-foreground text-sm">
-                Kéo thả hình ảnh hoặc nhấp để chọn
-              </p>
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2 flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
+                Vị trí
+              </label>
+              <Input
+                value={form.location}
+                onChange={(e) => setForm((p) => ({ ...p, location: e.target.value }))}
+                placeholder="Nhập địa chỉ hoặc chọn trên bản đồ"
+                className="bg-white text-muted-foreground placeholder:text-muted-foreground/70"
+              />
+            </div>
+
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2">Tải lên hình ảnh</label>
+              <div className="border-2 border-dashed border-border rounded-lg p-6 text-center cursor-pointer hover:border-primary/50 transition">
+                <p className="text-muted-foreground text-sm">Kéo thả hình ảnh hoặc nhấp để chọn</p>
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <Button
+                className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90"
+                onClick={() => setOpen(false)}
+              >
+                Gửi phản ánh
+              </Button>
+              <Button
+                variant="outline"
+                className="flex-1 border-border bg-transparent"
+                onClick={() => setOpen(false)}
+              >
+                Hủy
+              </Button>
             </div>
           </div>
-
-          <div className="flex gap-3">
-            <Button className="flex-1 bg-primary text-primary-foreground hover:bg-primary/90">
-              Gửi phản ánh
-            </Button>
-            <Button variant="outline" className="flex-1 border-border bg-transparent">
-              Hủy
-            </Button>
-          </div>
-        </div>
-      </Card>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

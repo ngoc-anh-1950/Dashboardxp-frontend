@@ -1,7 +1,7 @@
 'use client';
 
-import { OfficerDashboard } from '@/components/pages/officer-dashboard';
+import { CitizenDashboard } from '@/components/pages/citizen-dashboard';
 
 export default function CasesPage() {
-  return <OfficerDashboard />;
+  return <CitizenDashboard />;
 }

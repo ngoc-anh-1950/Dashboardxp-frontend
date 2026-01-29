@@ -5,7 +5,7 @@ import { DashboardLayout } from '@/components/dashboard-layout';
 import { redirect } from 'next/navigation';
 import LeaderDashboard from '@/components/pages/leader-dashboard-enhanced';
 import { OfficerDashboard } from '@/components/pages/officer-dashboard';
-import { CitizenDashboard } from '@/components/pages/citizen-dashboard';
+import { CitizenHomeDashboard } from '@/components/pages/citizen-home-dashboard';
 import { AdminDashboard } from '@/components/pages/admin-dashboard';
 
 export default function DashboardPage() {
@@ -19,7 +19,7 @@ export default function DashboardPage() {
     <>
       {user.role === 'leader' && <LeaderDashboard />}
       {user.role === 'officer' && <OfficerDashboard />}
-      {user.role === 'citizen' && <CitizenDashboard />}
+      {user.role === 'citizen' && <CitizenHomeDashboard />}
       {user.role === 'admin' && <AdminDashboard />}
     </>
   );
